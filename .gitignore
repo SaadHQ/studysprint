@@ -6,3 +6,11 @@ node_modules/
 .vercel/
 .DS_Store
 coverage/
+
+# Next.js
+/out/
+/build/
+*.tsbuildinfo
+
+# Testing
+*.log
