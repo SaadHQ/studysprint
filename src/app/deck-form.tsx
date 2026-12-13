@@ -22,6 +22,7 @@ export function DeckForm() {
           maxLength={100}
           placeholder="e.g. Biology 101"
           aria-describedby={state.status === "error" && state.fieldError ? "title-error" : undefined}
+          aria-invalid={state.status === "error" && state.fieldError ? true : undefined}
           required
         />
         <button type="submit" disabled={pending}>

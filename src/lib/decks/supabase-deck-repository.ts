@@ -44,3 +44,18 @@ export const supabaseDeckRepository: DeckRepository = {
     return data ?? [];
   },
 };
+
+export async function getDeckById(id: string): Promise<Deck | null> {
+  const { data, error } = await createSupabaseServerClient()
+    .from("decks")
+    .select("id, title, created_at")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    logSupabaseError("decks.getById", error);
+    throw error;
+  }
+
+  return data;
+}

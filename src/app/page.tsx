@@ -2,6 +2,7 @@ import Link from "next/link";
 import { DeckForm } from "./deck-form";
 import { listDecks } from "@/lib/decks/deck-service";
 import { supabaseDeckRepository } from "@/lib/decks/supabase-deck-repository";
+import { DeckListView } from "./views";
 
 export const dynamic = "force-dynamic";
 
@@ -26,44 +27,11 @@ export default async function Home() {
         </p>
       </section>
 
-      <section className="workspace" aria-label="Your decks">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">LIBRARY</p>
-            <h2>Your decks</h2>
-          </div>
-          {result.success && (
-            <span className="deck-count">
-              {result.decks.length} {result.decks.length === 1 ? "deck" : "decks"}
-            </span>
-          )}
-        </div>
-
-        {!result.success ? (
-          <div className="notice error" role="alert">
-            <p>{result.message}</p>
-            <Link href="/">Try loading again</Link>
-          </div>
-        ) : result.decks.length === 0 ? (
-          <div className="empty-state">
-            <div className="empty-icon" aria-hidden="true">✳</div>
-            <h3>Your first deck is waiting</h3>
-            <p>Give a subject a name and start collecting what you learn.</p>
-          </div>
-        ) : (
-          <ul className="deck-list">
-            {result.decks.map((deck) => (
-              <li className="deck-card" key={deck.id}>
-                <span className="deck-icon" aria-hidden="true">▤</span>
-                <div>
-                  <h3>{deck.title}</h3>
-                  <p>Created {new Date(deck.created_at).toLocaleDateString()}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <DeckListView
+        decks={result.success ? result.decks : []}
+        status={result.success ? "ready" : "error"}
+        message={result.success ? undefined : result.message}
+      />
 
       <section className="create-panel" aria-labelledby="create-heading">
         <div className="create-copy">
